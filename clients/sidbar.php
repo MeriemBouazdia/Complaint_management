@@ -29,7 +29,7 @@
               <br>
               
               <li>
-                <a href="myprofaile.php">
+                <a href="myprofile.php">
                   <i class="fa-solid fa-user"></i>
                   <span>My Profile</span>
                 </a>
@@ -63,5 +63,12 @@
         </div>
 
 </aside>
+<header>
+  <div class="header_container">
+    <h1 class="header_logo">User HOME</h1>
+  </div>
+
+  
+</header>
 </body>
 </html>

@@ -25,12 +25,12 @@ body {
 
 .sidebar {
     width: 250px;
-    background-color: var(--accent-clr);
+    
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
-    color: var(--text-clr);
+   
     padding: 20px;
     height: 100vh;
 }

@@ -4,28 +4,31 @@ include('../users/includes/connection.php');
 
 if (isset($_POST['submit'])) {
     $name = $_POST['name'];
+    $prenom = $_POST['prenom'];
     $email = $_POST['email'];
     $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
     $address = $_POST['address'];
     $state = $_POST['state'];
 
-  
     $query1 = mysqli_query($conn, "SELECT * FROM clients WHERE email='$email'");
     
     if (mysqli_num_rows($query1) > 0) {
-        echo "Email id already in use";
+        echo "<script>alert('Email already in use');</script>";
     } else {
-        $query = mysqli_query($conn, "INSERT INTO clients (name, email, password, address, state) 
-            VALUES ('$name', '$email', '$password', '$address', '$state')") or die(mysqli_error($conn));
+        $query = mysqli_query($conn, "INSERT INTO clients (name, prenom, email, password, address, state) 
+            VALUES ('$name', '$prenom', '$email', '$password', '$address', '$state')") or die(mysqli_error($conn));
 
         if ($query) {
-            echo "<script>alert('Customer created successfully');</script>";
+            $last_id = mysqli_insert_id($conn); 
+            header("Location: result.php?id=$last_id"); 
+            exit;
         } else {
             echo "<script>alert('Something went wrong, please try again.');</script>";
         }
     }
 }
 ?>
+
 
 
 <!DOCTYPE html>

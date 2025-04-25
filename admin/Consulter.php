@@ -34,7 +34,7 @@ $result = mysqli_query($conn, $query);
             <tbody>
                 <?php while ($row = mysqli_fetch_assoc($result)) { 
                    
-                    $client_query = "SELECT name FROM clients WHERE id = ".$row['client_id'];
+                    $client_query = "SELECT name FROM clients WHERE id = ".$row['ID'];
                     $client_result = mysqli_query($conn, $client_query);
                     $client = mysqli_fetch_assoc($client_result);
                 ?>
@@ -52,5 +52,49 @@ $result = mysqli_query($conn, $query);
             </tbody>
         </table>
     </div>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+thead {
+    background-color: #f4f4f4;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+a {
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    color: white;
+    margin-right: 5px;
+}
+
+a[href*="accept"] {
+    background-color: green;
+}
+
+a[href*="refuse"] {
+    background-color: red;
+}
+</style>
+
 </body>
 </html>

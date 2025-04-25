@@ -1,20 +1,19 @@
 <?php
 session_start();
 error_reporting(0);
-include('../users/includes/connection.php'); 
+include('../users/includes/connection.php');
 
-// if (!isset($_SESSION['login']) || empty($_SESSION['login'])) {
-//     header('Location: login.php');
-//     exit;
-// }
+$serviceR = mysqli_query($conn, "SELECT id, nom FROM service");
+
+$id_client = $_SESSION['client_id']; 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $id_service = mysqli_real_escape_string($conn, $_POST['service']);
-    $niveau = mysqli_real_escape_string($conn, $_POST['complaint_level']);
+    $service = mysqli_real_escape_string($conn, $_POST['service']);
+    $complaint_level = mysqli_real_escape_string($conn, $_POST['complaint_level']);
     $description = mysqli_real_escape_string($conn, $_POST['text']);
 
-    $sql = "INSERT INTO reclamation (id_service, niveau, description) 
-            VALUES ('$id_service', '$niveau', '$description')";
+    $sql = "INSERT INTO reclamation (id_client, id_service, description, niveau, type, status)
+            VALUES ('$id_client', '$service', '$description', '$complaint_level', 'standard', 'pending')";
 
     if (mysqli_query($conn, $sql)) {
         echo "<script>alert('Complaint submitted successfully');</script>";
@@ -23,30 +22,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complaint Form</title>
     <link rel="stylesheet" href="../css/complaint.css">
     <link rel="stylesheet" href="../css/sidbar.css">
+    <link rel="stylesheet" href="../css/header.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <?php include("sidbar.html"); ?>
+    <?php include("sidbar.php"); ?>
     
     <div class="content">
-    <h1 class="form-title">Complaint</h1>
-
+        
         <div class="form-container">
             <form method="POST" action="">
+            <h1 class="form-title">Complaint</h1>
                 <div class="input1">
                     <label for="service">Services</label>
                     <select name="service" id="service" required>
                         <option value="">-- Select Service --</option>
-                        <option value="">-- thl --</option>
+                        <?php while ($row = mysqli_fetch_assoc($serviceR)): ?>
+                            <option value="<?= htmlspecialchars($row['id']) ?>">
+                                <?= htmlspecialchars($row['nom']) ?>
+                            </option>
+                        <?php endwhile; ?>
                     </select>
                 </div>
 
@@ -65,7 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <textarea name="text" id="text" placeholder="Describe your complaint..." rows="6" required></textarea>
                 </div>
 
-                <button type="submit">Submit</button>
+                <button type="submit" name="submit">Submit</button>
             </form>
         </div>
     </div>
