@@ -10,15 +10,27 @@ body {
     font-family: 'Poppins', sans-serif;
     background-color: #f4f4f4;
     display: flex;
+    justify-content: center;
+    text-align: center;
 }
-
+.sidebar {
+    width: 250px;
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+   
+    padding: 20px;
+    height: 100vh;
+}
 .container {
    
     flex-grow: 1;
     padding: 40px;
     margin-left: 250px; 
     background-color: #f4f4f4;
-    
+   
 }
 
 .container h2 {
@@ -37,6 +49,7 @@ form {
     padding: 30px;
     border-radius: 20px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  
 }
 
 .form-group {
@@ -55,7 +68,8 @@ label {
 
 input[type="text"],
 input[type="email"],
-input[type="password"] {
+input[type="password"],
+textarea{
     padding: 12px 15px;
     border: 1px solid #ccc;
     border-radius: 10px;
@@ -86,7 +100,7 @@ button:hover {
     background-color: #031f44;
 }
 
-/* Responsive adjustments */
+
 @media (max-width: 768px) {
     .container {
         margin-left: 0;

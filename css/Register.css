@@ -1,0 +1,78 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background: linear-gradient(135deg, #052659, #fff);
+}
+
+.container {
+  max-width: 700px;
+  width: 100%;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 10px;
+}
+
+.container h2 {
+  font-size: 25px;
+  font-weight: 500;
+  position: relative;
+}
+
+.container h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 30px;
+  background: linear-gradient(135deg, #052659, #fff);
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+form input, 
+form select {
+  width: calc(50% - 20px); /* Fixed the width conflict by setting it here */
+  height: 45px;
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+form select {
+  width: calc(50% - 20px); /* Ensuring the select has same width as the input */
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background-color: #052659;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #040f2c;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 15px;
+}

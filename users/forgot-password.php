@@ -4,7 +4,7 @@ include('../users/includes/connection.php');
 
 if (isset($_POST['change'])) {
     $email = $_POST['email'];
-    $contact = $_POST['contact'];
+   
     $password = md5($_POST['password']);
 
     if (empty($email)) {
@@ -14,11 +14,11 @@ if (isset($_POST['change'])) {
     } elseif (empty($_POST['password'])) {
         $errormsg = "Invalid password";
     } else {
-        $query = mysqli_query($conn, "SELECT * FROM clients WHERE email='$email' AND contactNo='$contact'");
+        $query = mysqli_query($conn, "SELECT * FROM users WHERE email='$email' AND contactNo='$contact'");
         $num = mysqli_fetch_array($query);
 
         if ($num > 0) {
-            mysqli_query($conn, "UPDATE clients SET password='$password' WHERE email='$email' AND contactNo='$contact'");
+            mysqli_query($conn, "UPDATE users SET password='$password' WHERE email='$email' AND contactNo='$contact'");
             $msg = "Password Changed Successfully";
         } else {
             $errormsg = "Invalid email or contact number";
@@ -46,8 +46,7 @@ if (isset($_POST['change'])) {
                 <input type="email" id="email" name="email" placeholder="Email" required>
                 <?php if (!empty($errormsg)): ?>
                  <div class="error-message"><?php echo $errormsg; ?></div>
-                <label for="contact">Contact No</label>
-                <input type="text" id="contact" name="contact" placeholder="Contact No" required>
+                
                 <?php elseif (!empty($msg)): ?>
                 <div class="success-message"><?php echo $msg; ?></div>
             <?php endif; ?>

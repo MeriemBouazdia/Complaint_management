@@ -1,12 +1,14 @@
-// Sidebar toggle
+// Wait for the DOM to be fully loaded
 document.addEventListener("DOMContentLoaded", function () {
-  const togglerButton = document.getElementById("toggle-btn");
+  const toggleBtn = document.getElementById("toggle-btn");
   const sidebar = document.getElementById("sidebar");
-
-  if (togglerButton && sidebar) {
-    togglerButton.addEventListener("click", function () {
-      document.body.classList.toggle("sidebar-collapsed");
+  const body = document.body;
+  
+  // Sidebar toggle
+  if (toggleBtn && sidebar) {
+    toggleBtn.addEventListener("click", function () {
       sidebar.classList.toggle("collapsed");
+      body.classList.toggle("sidebar-collapsed"); // Important: use a consistent class name
     });
   }
 
@@ -19,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Dropdown toggle logic
-  const dropdownToggleBtn = document.getElementById("dropdownToggle"); // optional trigger
+  const dropdownToggleBtn = document.getElementById("dropdownToggle");
   const menu = document.getElementById("dropdownMenu");
 
   if (dropdownToggleBtn && menu) {
@@ -29,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-// If you're not using a toggle button for the dropdown, but just calling toggleMenu manually:
+// Function for external menu toggle
 function toggleMenu() {
   const menu = document.getElementById("dropdownMenu");
   if (menu) {

@@ -20,11 +20,22 @@ body {
     height: calc(100vh - 40px);
     overflow-y: auto;
 }
-
+.sidebar {
+    width: 250px;
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+   
+    padding: 20px;
+    height: 100vh;
+}
 .container h2 {
     font-size: 30px;
     color: #333;
     margin-top: 20px;
+    margin-left: 50px;
 }
 table {
     width: 100%;
@@ -35,6 +46,8 @@ table {
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     table-layout: fixed;  
+    max-width: 800px; 
+    margin: 30px auto; 
 }
 
 table th, table td {

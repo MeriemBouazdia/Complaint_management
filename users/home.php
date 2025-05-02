@@ -32,8 +32,6 @@ include('includes/sidebar.html');
   
       <a href="login.php" class="btn">Sign in</a>
       <a href="Register.php" class="btn outline">Sign up</a>
- 
-      <a href="logout.php" class="btn outline">Logout</a>
   
 </div>
 

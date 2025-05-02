@@ -1,25 +1,28 @@
 <?php
 session_start();
-
 include('../users/includes/connection.php');
 
 if (isset($_POST['submit'])) {
     $service_code = $_POST['service_code'];
     $service_name = $_POST['service_name'];
-    $creationDate = date('Y-m-d H:i:s');
-    $updationDate = date('Y-m-d H:i:s');
+    $service_description = $_POST['service_description'];
 
-    $query = mysqli_query($conn, "INSERT INTO service (service_code, nom, creationDate, updationDat) 
-    VALUES ('$service_code', '$service_name', '$creationDate', '$updationDate')");
+    $stmt = $conn->prepare("INSERT INTO services (id, name, description) VALUES (?, ?, ?)");
+    $stmt->bind_param("sss", $service_code, $service_name, $service_description);
 
-if ($query) {
-    echo "<script>alert('Service added successfully');</script>";
-} else {
-    echo "<p style='color:red;'>MySQL Error: " . mysqli_error($conn) . "</p>";
-}
+    if ($stmt->execute()) {
+        header("Location: serviceR.php");
+        exit();
+    } else {
+        echo "<p style='color:red;'>MySQL Error: " . $stmt->error . "</p>";
+    }
 
+    $stmt->close();
+    $conn->close();
 }
 ?>
+
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -38,7 +41,7 @@ if ($query) {
 <?php include('sidebaradmin.php'); ?>
     <div class="container">
        
-        <form method="POST" action="serviceR.php">
+        <form method="POST" action="">
             <div class="form-group">
             <h2>Add Service</h2>
                 <label for="service_code">Service Code:</label>
@@ -46,6 +49,9 @@ if ($query) {
                 
                 <label for="service_name">Service Name:</label>
                 <input type="text" name="service_name" required>
+
+                <label for="service_description">Service Description:</label>
+                <textarea name="service_description" rows="4" required></textarea>
 
                 <button type="submit" name="submit">Add Service</button>
             </div>

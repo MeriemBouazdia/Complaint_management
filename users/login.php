@@ -1,85 +1,86 @@
 <?php
+include("includes/connection.php");
 session_start();
 error_reporting(0);
-include("includes/connection.php");
 
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (isset($_POST["email"]) && isset($_POST["password"])) {
+    $email = $_POST["email"];
+    $password = $_POST["password"];
+    
+    
+    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
-
-$error = "";
-
-if (isset($_POST['submit'])) {
-    $email = $_POST['email'];
-    $password = $_POST['password'];
-
-   
-    $stmt = mysqli_prepare($conn, "SELECT * FROM clients WHERE userEmail = ?");
-    mysqli_stmt_bind_param($stmt, "s", $email);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-    $user = mysqli_fetch_assoc($result);
-
-    if ($user && password_verify($password, $user['password'])) {
-        $_SESSION['login'] = $email;
-        $_SESSION['id'] = $user['id'];
-
-        $uip = $_SERVER['REMOTE_ADDR'];
-        $status = 1;
-
-        mysqli_query($conn, "INSERT INTO userlog(uid,username,userip,status) VALUES ('{$user['id']}', '$email', '$uip', '$status')");
-
-        header("Location: change-password.php");
-        exit();
+    if ($row = $result->fetch_assoc()) {
+       
+        if (password_verify($password, $row["password"])) {
+            $_SESSION["email"] = $email;
+            $_SESSION["id_user"] = $row["id"];
+            if ($row["typeuser"] == "user") {
+                header("Location: ../clients/homeclient.php");
+                exit();
+            } elseif ($row["typeuser"] == "admin") {
+                header("Location: ../admin/homeadmin.php");
+                exit();
+            }
+            } else {
+                $error = "User type is not recognized.";
+            }
+        } else {
+            $error = "Email or password incorrect.";
+        }
     } else {
-        $_SESSION['login'] = $email;
-        $uip = $_SERVER['REMOTE_ADDR'];
-        $status = 0;
-
-        mysqli_query($conn, "INSERT INTO userlog(username,userip,status) VALUES ('$email', '$uip', '$status')");
-        $error = "Invalid email or password";
+        $error = "Email or password incorrect.";
     }
+
+    $stmt->close();
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/login.css">
     <title>Sign in</title>
+    <link rel="stylesheet" href="../css/login.css">
 </head>
 <body>
     <form class="login-form" method="POST" action="login.php">
-       <div class="container">
-        <h2>Sign in</h2>
-        
-        <?php if (isset($error)): ?>
-            <div class="error-message"><?php echo $error; ?></div>
-        <?php endif; ?>
-        
-        <div class="input-box">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Email" required>
-            <br>
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Password" required>
-        </div>
-        <div class="remember-forgot">
-            <label>
-                <input type="checkbox" name="remember"> Remember me
-            </label>
-            <a href="forgot-password.php" class="forgot-link">Forgot password?</a>
-        </div>
+        <div class="container">
+            <h2>Sign in</h2>
 
-        <button type="submit" class="btn">Sign in</button>
-        <div class="register-link">
-            <p>Don't have an account? <a href="Register.php">Sign up here</a>
-            </p>
+            <?php if (!empty($error)): ?>
+                <div class="error-message"><?php echo $error; ?></div>
+            <?php endif; ?>
+
+            <div class="input-box">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            </div>
+
+            <div class="remember-forgot">
+                <label><input type="checkbox" name="remember"> Remember me</label>
+                <a href="forgot-password.php" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" name="submit" class="btn">Sign in</button>
+
+            <div class="register-link">
+                <p>Don't have an account? <a href="Register.php">Sign up here</a></p>
+            </div>
         </div>
-       </div>
     </form>
+
     <div class="login-image">
-        <img src="../image/undraw_secure-login_m11a.svg" alt="Secure Login Illustration" class="login-image">
+        <img src="../image/undraw_sign-up_z2Ku.svg" alt="Secure Login Illustration">
     </div>
 </body>
 </html>

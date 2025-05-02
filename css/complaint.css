@@ -7,7 +7,17 @@ body {
   display: flex;
   color: #07074d;
 }
-
+.sidebar {
+  width: 250px;
+  
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+ 
+  padding: 20px;
+  height: 100vh;
+}
 .content {
   margin-left: 250px;
   width: calc(100% - 250px);

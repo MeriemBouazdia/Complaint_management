@@ -18,9 +18,6 @@
 
 body {
     font-family: 'Playfair Display', serif;
-   
-}
-body{
     min-height: 100vh;
     min-height: 100vh;
     background-color: var(--base-clr);
@@ -42,13 +39,16 @@ body{
   .sidebar_list  #toggle-btn svg {
     transition: transform 150ms ease;
   }
-  :root {
-    --base-clr: #eeeeef;
-    --line-clr: #42434a;
-    --hover-clr: #e3e4e9;
-    --text-clr: #060611;
-    --accent-clr: #052659;
-    --secondary-text-clr: #b0b3c1;
+  .sidebar {
+    width: 250px;
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+   
+    padding: 20px;
+    height: 100vh;
 }
 
 

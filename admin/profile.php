@@ -2,7 +2,7 @@
 include("../users/includes/connection.php");
 $username = $_POST['username'] ?? 'Invité';
 
-$sql = "SELECT name FROM admin WHERE name = ?";
+$sql = "SELECT name FROM users WHERE name = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("s", $username);
 $stmt->execute();

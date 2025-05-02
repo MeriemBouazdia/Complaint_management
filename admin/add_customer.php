@@ -2,25 +2,51 @@
 session_start();
 include('../users/includes/connection.php');
 
-if (isset($_POST['submit'])) {
-    $name = $_POST['name'];
-    $prenom = $_POST['prenom'];
-    $email = $_POST['email'];
-    $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
-    $address = $_POST['address'];
-    $state = $_POST['state'];
 
-    $query1 = mysqli_query($conn, "SELECT * FROM clients WHERE email='$email'");
-    
+$service_query = mysqli_query($conn, "SELECT id, name FROM services");
+
+
+$services_array = [];
+while ($row = mysqli_fetch_assoc($service_query)) {
+    $services_array[] = $row;
+}
+
+
+
+if (isset($_POST['submit'])) {
+    $name = mysqli_real_escape_string($conn, $_POST['name']);
+    $prenom = mysqli_real_escape_string($conn, $_POST['prenom']);
+    $email = mysqli_real_escape_string($conn, $_POST['email']);
+    $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
+    $address = mysqli_real_escape_string($conn, $_POST['address']);
+    $typeuser = mysqli_real_escape_string($conn, $_POST['typeuser']);
+
+    $selected_services = $_POST['services'] ?? [];
+    $selected_users = $_POST['selected_user'] ?? null;
+
+
+    $query1 = mysqli_query($conn, "SELECT * FROM users WHERE email='$email'");
     if (mysqli_num_rows($query1) > 0) {
         echo "<script>alert('Email already in use');</script>";
     } else {
-        $query = mysqli_query($conn, "INSERT INTO clients (name, prenom, email, password, address, state) 
-            VALUES ('$name', '$prenom', '$email', '$password', '$address', '$state')") or die(mysqli_error($conn));
+        $query = mysqli_query($conn, "INSERT INTO users (name, prenom, email, password, address, typeuser) 
+            VALUES ('$name', '$prenom', '$email', '$password', '$address', '$typeuser')");
 
         if ($query) {
-            $last_id = mysqli_insert_id($conn); 
-            header("Location: result.php?id=$last_id"); 
+            $last_id = mysqli_insert_id($conn);
+
+            
+            foreach ($selected_services as $service_id) {
+                mysqli_query($conn, "INSERT INTO user_services (user_id, service_id) VALUES ('$last_id', '$service_id')");
+            }
+
+           
+            if ($selected_users) {
+                
+                mysqli_query($conn, "INSERT INTO user_assignments (user_id, assigned_user_id) VALUES ('$last_id', '$selected_users')");
+            }
+
+            header("Location: result.php?id=$last_id");
             exit;
         } else {
             echo "<script>alert('Something went wrong, please try again.');</script>";
@@ -30,13 +56,12 @@ if (isset($_POST['submit'])) {
 ?>
 
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/add_customer.css">
+    <link rel="stylesheet" href="../css/add_customers.css">
     <link rel="stylesheet" href="../css/sidebaradmin.css">
     <link rel="stylesheet" href="../css/header.css">
     <title>Add Customer</title>
@@ -55,7 +80,7 @@ if (isset($_POST['submit'])) {
     <h2>Add Customer</h2>
         <div class="form-group">
             <label for="name">Name:</label>
-            <input type="text" name="name" required>
+            <input type="text" name="name" required >
             <label for="prenom">Prenom:</label>
             <input type="text" name="prenom" required>
             
@@ -64,11 +89,8 @@ if (isset($_POST['submit'])) {
 
             <label for="password">Password:</label>
             <input type="password" name="password" required>
-
-            <label for="address">Address:</label>
-            <input type="text"class="state" name="address" required>
-            <label for="state">State:</label>
-<select name="state" class="state" required>
+            <label for="state">Address:</label>
+<select name="address" class="state" required>
     <option value="">-- Select a Wilaya --</option>
     <option value="Adrar">Adrar</option>
     <option value="Chlef">Chlef</option>
@@ -129,8 +151,23 @@ if (isset($_POST['submit'])) {
     <option value="El M'Ghair">El M'Ghair</option>
     <option value="El Menia">El Menia</option>
 </select>
+                <label for="service">Service:</label>
+                <select name="services[]"id="service" class="service" required>
+                    <option value="" disabled selected>-- Select a service --</option>
+                    <?php foreach ($services_array as $service): ?>
+                        <option value="<?= htmlspecialchars($service['id']) ?>">
+                            <?= htmlspecialchars($service['name']) ?>
+                        </option>
+                        <?php endforeach; ?>
+                </select> 
+                <label for="typeuser">Type User:</label>
+<select name="typeuser" id="typeuser" class="typeuser" required>
+    <option value="" disabled selected>-- Select a user type --</option>
+    <option value="user">User</option>
+    <option value="admin">Admin</option>
+</select>
 
-
+                 
 <button type="submit" name="submit">Add Customer</button>
 
         </div>

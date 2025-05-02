@@ -1,92 +1,48 @@
+<?php 
+session_start();
+error_reporting(0);
+include('../users/includes/connection.php');
+$user_id = $_SESSION['id_user'];  
+?>
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile</title>
+    <link rel="stylesheet" href="../css/header.css">
     <link rel="stylesheet" href="../css/myprofile.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-    <script src="sidebar.js" defer></script>
+    <link rel="stylesheet" href="../css/sidebaradmin.css">
+    <title>My Profile</title>
 </head>
 <body>
-    <aside class="sidebar" id="sidebar">
-        <ul>
-            <div class="sidebar_header">
-                <div class="sidebar_logo">USER</div>
-                <button id="toggle-btn" onclick="toggleSidebar()">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="#07074d" viewBox="0 0 24 24" width="24px" height="24px">
-                        <path d="M3 6h18M3 12h18M3 18h18" stroke="#07074d" stroke-width="2" stroke-linecap="round" />
-                    </svg>
-                </button>
-            </div>
+<?php include('sidebarclient.php');
+    ?>
+    <div class="container">
+        <div class="profile">
+         <?php
+         $select = mysqli_query($conn, "SELECT * FROM `users` WHERE id='$user_id'")
+             or die('Query failed');
+    
+         if (mysqli_num_rows($select) > 0) {
+            $fetch = mysqli_fetch_assoc($select);      
+         }
+       
+         if (!empty($fetch['image']) && file_exists('uploaded_img/' . $fetch['image'])) {
+             echo '<img src="uploaded_img/' . htmlspecialchars($fetch['image']) . '" alt="User Image">';
+         } else {
+             echo '<img src="../image/download.png" alt="Default Avatar">';
+         }
+         ?>   
+         <h3><?php echo htmlspecialchars($fetch['name']); ?></h3>
+         <p><?php echo htmlspecialchars($fetch['email']); ?></p>
+         <a href="updateprofile.php?id=<?php echo urlencode($user_id); ?>" class="btn">Update</a>
 
-            <li>
-                <a href="myprofile.html" class="active">
-                    <i class="fa-solid fa-user"></i>
-                    <span>My Profile</span>
-                </a>
-            </li>
 
-            <li>
-                <a href="updatemyprofile.html">
-                    <i class="fa-solid fa-user"></i>
-                    <span>Update My Profile</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="changepassword.html">
-                    <i class="fa-solid fa-key"></i>
-                    <span>Change Password</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="complaint.html">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>Complaint</span>
-                </a>
-            </li>
-        </ul>
-
-        <div class="sidebar-footer">
-            <button id="theme-toggle" class="btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
-        </div>
-    </aside>
-
-    <div class="profile-container">
-        <h2>My Profile</h2>
-
-        <div class="profile-card">
-            <div class="profile-avatar">
-                <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Avatar">
-            </div>
-
-            <div class="profile-info">
-                <div class="name">Christine Moore</div>
-                <div class="email">christine@mail.com</div>
-                <div class="joined">Joined Since 03 May 2022</div>
-            </div>
+         <a href="homeclient.php?logout=<?php echo urlencode($user_id); ?>" class="delete-btn">Logout</a>
+         <p>New? <a href="../users/login.php">Login</a> or <a href="../users/Register.php">Register</a></p>
         </div>
     </div>
-
-    <script>
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('collapsed');
-        }
-
-        function toggleDarkMode() {
-            const body = document.body;
-            body.classList.toggle('dark-mode');
-            if (body.classList.contains('dark-mode')) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'light');
-            }
-        }
-    </script>
+    <script src="../js/mode.js"></script>
+    <script src="../js/app.js"></script>
 </body>
 </html>

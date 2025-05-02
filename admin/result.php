@@ -3,7 +3,7 @@ session_start();
 include('../users/includes/connection.php');
 
 
-$res = "SELECT * FROM clients"; 
+$res = "SELECT * FROM users"; 
 $result = mysqli_query($conn, $res);
 
 
@@ -30,17 +30,16 @@ $result = mysqli_query($conn, $res);
         <?php
         if ($result) {
             echo "<table border='1'>";
-            echo "<tr><th>ID</th><th>Name</th><th>First Name</th><th>Email</th><th>Password</th><th>Address</th><th>State</th></tr>";
+            echo "<tr><th>ID</th><th>Name</th><th>First Name</th><th>Email</th><th>Password</th><th>Address</th></tr>";
 
             while ($row = mysqli_fetch_assoc($result)) {
                 echo "<tr>";
-                echo "<td>{$row['ID']}</td>";
+                echo "<td>{$row['id']}</td>";
                 echo "<td>{$row['name']}</td>";
                 echo "<td>{$row['prenom']}</td>";
                 echo "<td>{$row['email']}</td>";
                 echo "<td>{$row['password']}</td>";
                 echo "<td>{$row['address']}</td>";
-                echo "<td>{$row['State']}</td>";
                 echo "</tr>";
             }
 

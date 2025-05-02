@@ -1,7 +1,7 @@
 <?php
 session_start();
 include('../users/includes/connection.php');
-$res = "SELECT * FROM service"; 
+$res = "SELECT * FROM services"; 
 $result = mysqli_query($conn, $res);
 ?>
 <!DOCTYPE html>
@@ -22,18 +22,16 @@ $result = mysqli_query($conn, $res);
 
     <div class="container">
         <h2>Services List</h2>
-
         <?php
         if ($result) {
             echo "<table border='1'>";
-            echo "<tr><th>ID</th><th>Name</th><th>Creation Date</th><th>Updating Date</th></tr>";
+            echo "<tr><th>ID</th><th>Name</th><th>description</th></tr>";
 
             while ($row = mysqli_fetch_assoc($result)) {
                 echo "<tr>";
                 echo "<td>{$row['id']}</td>";
-                echo "<td>{$row['nom']}</td>";
-                echo "<td>{$row['creationDate']}</td>";
-                echo "<td>{$row['updationDat']}</td>"; // تأكد أن هذا هو الاسم الصحيح في جدولك
+                echo "<td>{$row['name']}</td>";
+                echo"<td>{$row['description']}</td>";
                 echo "</tr>";
             }
 

@@ -27,7 +27,17 @@ body{
     display: grid;
     grid-template-columns: auto 1fr;
 }
-
+.sidebar {
+    width: 250px;
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+   
+    padding: 20px;
+    height: 100vh;
+}
 
 
 #toggle-btn{

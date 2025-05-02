@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name'], $_POST['email'
     $email = trim($_POST['email']);
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT); 
 
-    $stmt = mysqli_prepare($conn, "INSERT INTO clients (name, email, password) VALUES (?, ?, ?)");
+    $stmt = mysqli_prepare($conn, "INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
     if ($stmt) {
         mysqli_stmt_bind_param($stmt, "sss", $name, $email, $password);
 
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name'], $_POST['email'
     }
 }
 
-$query = "SELECT * FROM clients"; 
+$query = "SELECT * FROM users"; 
 $query_run = mysqli_query($conn, $query);
 ?>
 
@@ -44,21 +44,6 @@ $query_run = mysqli_query($conn, $query);
    
 
     <?php include('sidebaradmin.php')?>
-    <div class="main-content">
-        <div class="menu-container">
-            <div class="menu-item" onclick="toggleMenu()">Create</div>
-            <div class="dropdown-menu" id="dropdown-menu" style="display: none;">
-                <form method="POST" action="Operations.php">
-                    <h2>Create user</h2>
-                    <label for="name">Name</label>
-                    <input name="name" type="text" id="name" placeholder="Name" required>
-                    <label for="email">Email</label>
-                    <input name="email" type="email" id="email" placeholder="Email" required>
-                    <button type="submit" > submit</button>
-                </form>
-            </div>
-        </div>
-    </div>
     <div class="container">
         
     <table class="table table-bordered" class="table-wrapper" id="dataTable" style="width: 100%; cellspacing: 0;">
@@ -81,13 +66,13 @@ $query_run = mysqli_query($conn, $query);
                 while ($row = mysqli_fetch_assoc($query_run)) {
                     ?>
                     <tr>
-                        <td><?php echo htmlspecialchars($row['ID']); ?></td>
+                        <td><?php echo htmlspecialchars($row['id']); ?></td>
                         <td><?php echo htmlspecialchars($row['name']); ?></td>
                         <td><?php echo htmlspecialchars($row['email']); ?></td>
                         <td>****</td> 
-                        <td><button type="button" name="updatebtn" class="btn btn-update" ><a href="update.php?ID=<?php echo $row['ID']; ?>">Update</a></button></td>
+                        <td><button type="button" name="updatebtn" class="btn btn-update" ><a href="update.php?ID=<?php echo $row['id']; ?>">Update</a></button></td>
                         <form action="delete.php" method="POST">
-                         <input type="text" name="delete_id" value="<?php echo $row['ID']; ?>" hidden>   
+                         <input type="text" name="delete_id" value="<?php echo $row['id']; ?>" hidden>   
                         <td><button type="submit" name="deletebtn" class="btn btn-delete">Delete</button></td>
                         </form>
                     </tr>

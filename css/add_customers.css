@@ -1,4 +1,4 @@
-/* General reset and styling */
+
 * {
     margin: 0;
     padding: 0;
@@ -8,15 +8,16 @@
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #f4f4f4;
-    display: flex;
     min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;    
 }
 
-/* Sidebar */
 .sidebar {
-    width: 250px; /* Sidebar width */
+    width: 250px;
     background-color: #052659;
-    position: fixed; /* Keep sidebar fixed */
+    position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
@@ -25,37 +26,72 @@ body {
 }
 
 .container {
-    
-    flex-grow: 1;
-    padding: 20px;
-    margin-left: 250px; 
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    max-width: 600px; 
+    max-width: 600px;
     width: 100%;
-    margin-top: 80px;
-    margin-bottom: 50px; 
-    justify-content: center; 
-    align-items: center; 
+    padding: 20px;
+    margin-left: 250px; 
+    margin-top: 50px; 
+    margin-bottom: 0; 
     
 }
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
 
-/* Heading styling */
+.wrapper {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #052659;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    padding: 20px;
+    color: white;
+}
+
+
+.main-content {
+    margin-left: 250px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    background-color: #f4f4f4;
+}
+
+.container {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+}
+
 .container h2 {
     text-align: left;
     margin-bottom: 20px;
     color: #052659;
-    font-size: 22px; /* Reduced font size */
-    padding-left: 10px; /* Adjusted padding */
+    font-size: 22px; 
+    padding-left: 10px; 
 }
 
-/* Form Group */
+
 .form-group {
-    margin-top: 30px; /* Reduced top margin */
+    margin-top: 30px;
     display: flex;
     flex-direction: column;
-    gap: 12px; /* Reduced gap between form fields */
+    gap: 12px; 
 }
 
 label {
@@ -68,8 +104,7 @@ label {
 input[type="text"],
 input[type="email"],
 input[type="password"],
-input[type="address"],
-.state {
+input[type="address"]{
     padding: 6px 8px; 
     border: 1px solid #ccc;
     border-radius: 8px; 
@@ -82,8 +117,20 @@ input[type="address"],
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus,
-input[type="address"]:focus,
-.state:focus {
+input[type="address"]:focus{
+    border-color: #052659;
+    outline: none;
+    box-shadow: 0 0 5px rgba(5, 38, 89, 0.5);
+}
+select {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    width: 100%;
+}
+select:focus {
     border-color: #052659;
     outline: none;
     box-shadow: 0 0 5px rgba(5, 38, 89, 0.5);

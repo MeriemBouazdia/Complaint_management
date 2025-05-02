@@ -1,8 +1,14 @@
 <?php
 session_start();
 include("../users/includes/connection.php");
-//include("../users/includes/checklogin.php");
-//check_login();
+
+if (!isset($_SESSION["email"])) {
+   
+    header("Location: ../users/login.php");
+    exit();
+}
+
+$email = $_SESSION["email"]; 
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -13,7 +19,7 @@ include("../users/includes/connection.php");
    
     <link rel="stylesheet" href="../css/add-customer.css">
     <link rel="stylesheet" href="../css/sidebaradmin.css">
-    <link rel="stylesheet" href="../css/stylehome-admin.css">
+   
     <link rel="stylesheet" href="../css/header.css">
 
     <title>Home | Admin</title>
@@ -21,6 +27,9 @@ include("../users/includes/connection.php");
 <body>
 
 <?php include('sidebaradmin.php'); ?>
+<?php include('Dashbord.php'); ?>
+
+
     <script src="../js/mode.js"></script>
     <script src="../js/app.js"></script>
 </body>

@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['updatebtn'])){
  $username = $_POST['name'];
  $email = $_POST['email'];
  $password = $_POST['password'];
- $query = "UPDATE clients SET name='$username', email='$email', password='$password' WHERE ID='$id'";
+ $query = "UPDATE users SET name='$username', email='$email', password='$password' WHERE ID='$id'";
  $query_run = mysqli_query($conn, $query);
     if($query_run){
         $_SESSION ['success'] = "User updated successfully";
@@ -34,20 +34,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['updatebtn'])){
 include("../users/includes/connection.php");
 if (isset($_GET['ID'])) {
     $id = $_GET['ID'];
-    $result = mysqli_query($conn, "SELECT * FROM clients WHERE ID = '$id'");
+    $result = mysqli_query($conn, "SELECT * FROM users WHERE id = '$id'");
     $row = mysqli_fetch_assoc($result);
 } else {
    
     echo "No user ID specified.";
     exit;
 }
-$result = mysqli_query($conn, "SELECT * FROM clients WHERE ID = '$id'");
+$result = mysqli_query($conn, "SELECT * FROM users WHERE ID = '$id'");
 $row = mysqli_fetch_assoc($result);
 ?>
 
 <form class="form" method="POST" action="update.php">
     <h2>Update User</h2>
-    <input type="hidden" name="id" value="<?php echo $row['ID']; ?>">
+    <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
 
     <label for="name">Name</label>
     <input type="text" name="name" id="name" value="<?php echo $row['name']; ?>" required>

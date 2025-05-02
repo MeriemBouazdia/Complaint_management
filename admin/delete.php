@@ -8,7 +8,7 @@ if (isset($_POST['deletebtn'])) {
 
     if (filter_var($id, FILTER_VALIDATE_INT)) {
        
-        $stmt = $conn->prepare("DELETE FROM clients WHERE ID = ?");
+        $stmt = $conn->prepare("DELETE FROM users WHERE id = ?");
         $stmt->bind_param("i", $id);
         $query_run = $stmt->execute();
 
