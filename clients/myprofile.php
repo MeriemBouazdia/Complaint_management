@@ -39,7 +39,7 @@ $user_id = $_SESSION['id_user'];
 
 
          <a href="homeclient.php?logout=<?php echo urlencode($user_id); ?>" class="delete-btn">Logout</a>
-         <p>New? <a href="../users/login.php">Login</a> or <a href="../users/Register.php">Register</a></p>
+         <p>New? <a href="../users/login.php">Login</a></p>
         </div>
     </div>
     <script src="../js/mode.js"></script>

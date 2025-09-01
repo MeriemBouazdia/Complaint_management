@@ -30,7 +30,7 @@ $result = mysqli_query($conn, $res);
         <?php
         if ($result) {
             echo "<table border='1'>";
-            echo "<tr><th>ID</th><th>Name</th><th>First Name</th><th>Email</th><th>Password</th><th>Address</th></tr>";
+            echo "<tr><th>ID</th><th>Name</th><th>First Name</th><th>Email</th><th>Address</th></tr>";
 
             while ($row = mysqli_fetch_assoc($result)) {
                 echo "<tr>";
@@ -38,7 +38,6 @@ $result = mysqli_query($conn, $res);
                 echo "<td>{$row['name']}</td>";
                 echo "<td>{$row['prenom']}</td>";
                 echo "<td>{$row['email']}</td>";
-                echo "<td>{$row['password']}</td>";
                 echo "<td>{$row['address']}</td>";
                 echo "</tr>";
             }

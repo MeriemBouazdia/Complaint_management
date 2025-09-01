@@ -1,13 +1,11 @@
 <?php
 session_start();
 include("../users/includes/connection.php");
-
 if (!isset($_SESSION["email"])) {
    
     header("Location: ../users/login.php");
     exit();
 }
-
 $email = $_SESSION["email"]; 
 ?>
 <!DOCTYPE html>

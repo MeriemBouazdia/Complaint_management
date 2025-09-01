@@ -2,30 +2,6 @@
 session_start();
 error_reporting(E_ALL); 
 include('../users/includes/connection.php');
-
-
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['name'], $_POST['email'], $_POST['password'])) {
-    $name = trim($_POST['name']);
-    $email = trim($_POST['email']);
-    $password = password_hash($_POST['password'], PASSWORD_DEFAULT); 
-
-    $stmt = mysqli_prepare($conn, "INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
-    if ($stmt) {
-        mysqli_stmt_bind_param($stmt, "sss", $name, $email, $password);
-
-        
-        if (mysqli_stmt_execute($stmt)) {
-            echo "User created successfully.";
-        } else {
-            echo "Error: " . mysqli_error($conn);
-        }
-
-        mysqli_stmt_close($stmt);
-    } else {
-        echo "Failed to prepare statement.";
-    }
-}
-
 $query = "SELECT * FROM users"; 
 $query_run = mysqli_query($conn, $query);
 ?>
@@ -37,7 +13,7 @@ $query_run = mysqli_query($conn, $query);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/header.css">
     <link rel="stylesheet" href="../css/sidebaradmin.css">
-    <link rel="stylesheet" href="../css/operations.css">
+    <link rel="stylesheet" href="../css/Operations.css">
     <title>Admin | Operation</title>
 </head>
 <body>

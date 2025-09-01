@@ -25,7 +25,11 @@ $result = mysqli_query($conn, $res);
         <?php
         if ($result) {
             echo "<table border='1'>";
-            echo "<tr><th>ID</th><th>Name</th><th>description</th></tr>";
+            echo "<tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>description</th>
+                 </tr>";
 
             while ($row = mysqli_fetch_assoc($result)) {
                 echo "<tr>";

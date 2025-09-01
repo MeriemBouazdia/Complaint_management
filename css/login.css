@@ -67,3 +67,8 @@ body{
     left: 30px;
     height: auto;
 }
+.error-message{
+    color:red;
+    font-size:12px;
+    border-radius: 12px;
+}

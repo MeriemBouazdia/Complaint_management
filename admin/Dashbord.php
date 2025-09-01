@@ -1,5 +1,4 @@
 <?php 
-session_start();
 include("../users/includes/connection.php");
 ?>
 <!DOCTYPE html>
@@ -8,10 +7,18 @@ include("../users/includes/connection.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin | Dashboard</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
+    
     <link rel="stylesheet" href="../css/sidebaradmin.css">
     <link rel="stylesheet" href="../css/header.css">
     <style>
+        body{
+
+            font-family:Arial ,sans-serif;
+            text-align:center;
+            justify-content:center;
+            margin-top:100px;
+            display: flex;
+        }
         .dashboard-cards {
             display: flex;
             justify-content: space-around;
@@ -37,7 +44,7 @@ include("../users/includes/connection.php");
         canvas {
             background: #fff;
             border-radius: 10px;
-            padding: 10px;
+            padding: 5px;
         }
     </style>
 </head>
@@ -81,18 +88,18 @@ include("../users/includes/connection.php");
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <?php 
+$clientQuery = "SELECT s.name AS service_name, COUNT(us.user_id) AS total
+FROM user_service us
+JOIN services s ON us.service_id = s.id
+GROUP BY s.name";
 
-$clientQuery = "SELECT s.name AS services, COUNT(u.id) AS total 
-                FROM services s 
-                LEFT JOIN users u ON s.id = u.id_services 
-                GROUP BY s.name";
 $clientResult = mysqli_query($conn, $clientQuery);
 $clientLabels = $clientData = [];
-while ($row = mysqli_fetch_assoc($clientResult)) {
-    $clientLabels[] = $row['services'];
-    $clientData[] = $row['total'];
-}
 
+while ($row = mysqli_fetch_assoc($clientResult)) {
+$clientLabels[] = $row['service_name'];
+$clientData[] = $row['total'];
+}
 
 $complaintQuery = "SELECT s.name AS services, COUNT(r.id) AS total 
                    FROM services s 

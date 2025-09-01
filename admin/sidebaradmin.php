@@ -69,19 +69,11 @@
             </a>
         </li>
         <li>
-            <a href="rechercher.php">
+            <a href="search.php">
                 <svg xmlns="http://www.w3.org/2000/svg" height="24px" width="24px" fill="currentColor">
                     <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5L20.49 19l-5-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
                 </svg>
-                <span>Rechercher</span>
-            </a>
-        </li>
-        <li>
-            <a href="traiter_reclamation.php">
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" width="24px" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.32 3.438 9.8 8.205 11.385.6.111.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.333-1.756-1.333-1.756-1.09-.745.082-.729.082-.729 1.205.085 1.838 1.237 1.838 1.237 1.07 1.834 2.807 1.304 3.495.997.108-.775.42-1.305.762-1.605-2.665-.305-5.466-1.332-5.466-5.932 0-1.31.468-2.382 1.236-3.222-.123-.304-.536-1.53.117-3.188 0 0 1.008-.322 3.3 1.23A11.47 11.47 0 0 1 12 6.8c1.02.005 2.047.14 3.006.412 2.29-1.552 3.296-1.23 3.296-1.23.655 1.658.242 2.884.12 3.188.77.84 1.235 1.912 1.235 3.222 0 4.61-2.805 5.624-5.475 5.922.43.37.814 1.103.814 2.222 0 1.604-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.796 24 17.318 24 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-               <span> Traiter</span>
+                <span>Search</span>
             </a>
         </li>
     </ul>
@@ -97,23 +89,10 @@
     
     </div>
 </aside>
+
 <header>
     <div class="header_container">
       <h1 class="header_logo">Admin HOME</h1>
     </div>
   
-    <?php if (isset($_SESSION['username'])): ?>
-      <div class="admin-profile">
-        <div class="avatar" onclick="toggleMenu()">
-          <?= strtoupper(substr($_SESSION['username'], 0, 2)) ?> 
-        </div>
-  
-        <div class="dropdown-menu" id="dropdownMenu">
-          <ul>
-            <li><a href="#">Profile</a></li>
-            <li><a href="logout.php">Log out</a></li>
-          </ul>
-        </div>
-      </div>
-    <?php endif; ?>
-  </header>
+</header>

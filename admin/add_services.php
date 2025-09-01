@@ -1,29 +1,22 @@
 <?php
 session_start();
 include('../users/includes/connection.php');
-
 if (isset($_POST['submit'])) {
-    $service_code = $_POST['service_code'];
-    $service_name = $_POST['service_name'];
-    $service_description = $_POST['service_description'];
-
-    $stmt = $conn->prepare("INSERT INTO services (id, name, description) VALUES (?, ?, ?)");
-    $stmt->bind_param("sss", $service_code, $service_name, $service_description);
-
-    if ($stmt->execute()) {
+    $service_code = mysqli_real_escape_string($conn, $_POST['service_code']);
+    $service_name = mysqli_real_escape_string($conn, $_POST['service_name']);
+    $service_description = mysqli_real_escape_string($conn, $_POST['service_description']);
+    $sql = "INSERT INTO services (id, name, description) 
+            VALUES ('$service_code', '$service_name', '$service_description')";
+    if (mysqli_query($conn, $sql)) {
         header("Location: serviceR.php");
         exit();
     } else {
-        echo "<p style='color:red;'>MySQL Error: " . $stmt->error . "</p>";
+        echo "<p style='color:red;'>MySQL Error: " . mysqli_error($conn) . "</p>";
     }
 
-    $stmt->close();
-    $conn->close();
+    mysqli_close($conn);
 }
 ?>
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>

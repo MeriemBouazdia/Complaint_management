@@ -1,18 +1,11 @@
 <?php
 session_start();
 include('../users/includes/connection.php');
-
-
 $service_query = mysqli_query($conn, "SELECT id, name FROM services");
-
-
 $services_array = [];
 while ($row = mysqli_fetch_assoc($service_query)) {
     $services_array[] = $row;
 }
-
-
-
 if (isset($_POST['submit'])) {
     $name = mysqli_real_escape_string($conn, $_POST['name']);
     $prenom = mysqli_real_escape_string($conn, $_POST['prenom']);
@@ -20,32 +13,20 @@ if (isset($_POST['submit'])) {
     $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
     $address = mysqli_real_escape_string($conn, $_POST['address']);
     $typeuser = mysqli_real_escape_string($conn, $_POST['typeuser']);
-
     $selected_services = $_POST['services'] ?? [];
-    $selected_users = $_POST['selected_user'] ?? null;
-
-
     $query1 = mysqli_query($conn, "SELECT * FROM users WHERE email='$email'");
     if (mysqli_num_rows($query1) > 0) {
         echo "<script>alert('Email already in use');</script>";
     } else {
         $query = mysqli_query($conn, "INSERT INTO users (name, prenom, email, password, address, typeuser) 
             VALUES ('$name', '$prenom', '$email', '$password', '$address', '$typeuser')");
-
         if ($query) {
             $last_id = mysqli_insert_id($conn);
 
             
             foreach ($selected_services as $service_id) {
-                mysqli_query($conn, "INSERT INTO user_services (user_id, service_id) VALUES ('$last_id', '$service_id')");
+                mysqli_query($conn, "INSERT INTO user_service (user_id, service_id) VALUES ('$last_id', '$service_id')");
             }
-
-           
-            if ($selected_users) {
-                
-                mysqli_query($conn, "INSERT INTO user_assignments (user_id, assigned_user_id) VALUES ('$last_id', '$selected_users')");
-            }
-
             header("Location: result.php?id=$last_id");
             exit;
         } else {
@@ -165,9 +146,7 @@ if (isset($_POST['submit'])) {
     <option value="" disabled selected>-- Select a user type --</option>
     <option value="user">User</option>
     <option value="admin">Admin</option>
-</select>
-
-                 
+</select>                
 <button type="submit" name="submit">Add Customer</button>
 
         </div>

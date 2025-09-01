@@ -6,88 +6,88 @@
     --accent-clr: #052659;
     --secondary-text-clr: #f1f7f7;
 }
-*{
+
+
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: var(--base-clr);
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f4;
     display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
 }
 
-.wrapper {
-    display: flex;
-    width: 100%;
+.container {
+    margin-left: 100px;
+    padding: 40px;
+    flex: 1;
+    background-color: #f4f4f4;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
 }
-
 .sidebar {
     width: 250px;
-    
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
-   
     padding: 20px;
     height: 100vh;
 }
-
-
-
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    margin-top: 2rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
+.container h2 {
+    font-size: 30px;
+    color: #333;
+    margin-top: 20px;
+    margin-left: 85px;
 }
-
-.table {
+table {
     width: 100%;
     border-collapse: collapse;
-    background-color: white;
+    margin-top: 20px;
+    background-color: #fff;
     border-radius: 8px;
     overflow: hidden;
-    margin-left: 20%;
-    text-align: center;
-    
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    table-layout: fixed;  
+    max-width: 800px; 
+    margin: 30px auto; 
 }
 
-.table th {
-    background-color: var(--accent-clr);
-    color: white;
-    padding: 1rem;
+table th, table td {
+    padding: 14px 16px;
     text-align: left;
-    font-weight: 600;
+    border: 1px solid #e0e0e0;
+    font-size: 15px;
+    transition: background-color 0.2s ease;
+    word-wrap: break-word;
 }
 
-.table td {
-    padding: 1rem;
-    border-bottom: 1px solid var(--line-clr);
-    vertical-align: middle;
+.container {
+    overflow-x: auto; 
 }
 
-.table tr:nth-child(even) {
-    background-color: var(--hover-clr);
+
+table th {
+    background-color: #003366;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.table tr:hover {
-    background-color: #dfe6e9;
+table tr:nth-child(even) {
+    background-color: #fafafa;
 }
 
-.table th:first-child {
-    border-top-left-radius: 8px;
+table tr:hover {
+    background-color: #eef1f5;
 }
 
-.table th:last-child {
-    border-top-right-radius: 8px;
-}
 
 .btn-update,
 .btn-delete {

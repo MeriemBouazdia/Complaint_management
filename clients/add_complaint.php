@@ -1,14 +1,20 @@
 <?php
 session_start();
-error_reporting(0);
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 include('../users/includes/connection.php');
 $serviceR = mysqli_query($conn, "SELECT id, name FROM services");
 $id_user = $_SESSION['id_user']; 
+if (!isset($_SESSION['id_user'])) {
+    header('Location:../users/login.php');
+    exit();
+}
 
 if (isset($_POST['submit'])) {
     $service = mysqli_real_escape_string($conn, $_POST['service']);
     $complaint_level = mysqli_real_escape_string($conn, $_POST['complaint_level']);
-    $description = mysqli_real_escape_string($conn, $_POST['descreption']);
+    $description = mysqli_real_escape_string($conn, $_POST['description']);
 
     $sql = "INSERT INTO reclamation (id_users, id_services, description, niveau)
             VALUES ('$id_user', '$service', '$description', '$complaint_level')";
@@ -38,7 +44,7 @@ if (mysqli_query($conn, $sql)) {
     <div class="content">
         
         <div class="form-container">
-            <form method="POST" action="">
+            <form method="POST" action="add_complaint.php">
             <h1 class="form-title">Complaint</h1>
                 <div class="input1">
                     <label for="service">Services</label>
@@ -48,7 +54,7 @@ if (mysqli_query($conn, $sql)) {
                             <option value="<?= htmlspecialchars($row['id']) ?>">
                                 <?= htmlspecialchars($row['name']) ?>
                             </option>
-                        <?php endwhile; ?>
+                        <?php endwhile;?>
                     </select>
                 </div>
 
@@ -64,7 +70,7 @@ if (mysqli_query($conn, $sql)) {
 
                 <div class="input3">
                     <label for="text">Your Complaint</label>
-                    <textarea type="text" id="text" name="descreption" placeholder="Describe your complaint..." rows="6" required></textarea>
+                    <textarea type="text" id="text" name="description" placeholder="Describe your complaint..." rows="6" required></textarea>
                 </div>
 
                 <button type="submit" name="submit">Submit</button>

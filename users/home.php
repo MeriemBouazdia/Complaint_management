@@ -23,7 +23,6 @@ include('includes/sidebar.html');
     <link href="https://fonts.googleapis.com/css2?family=Miniver&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
     <link rel="stylesheet" href="../css/style.css">
-    
     <script src="../js/app.js" defer></script>
     
 </head>
@@ -31,8 +30,6 @@ include('includes/sidebar.html');
         <div class="top-right-buttons">
   
       <a href="login.php" class="btn">Sign in</a>
-      <a href="Register.php" class="btn outline">Sign up</a>
-  
 </div>
 
         <section class="hero-section">
@@ -41,9 +38,6 @@ include('includes/sidebar.html');
                     <h2 class="title">Complaint Management</h2>
                     <p class="description">A platform to manage and track customer complaints
                          ensuring fast resolution and improved service quality</p>
-                    <div class="buttons">
-                        <a href="formular.php" class="submit">Submit</a>
-                    </div>
                 </div>
                 <div class="hero-image">
                     <img src="../image/undraw_software-engineer_xv60 (1).svg" alt="" class="hero-image">
@@ -51,6 +45,7 @@ include('includes/sidebar.html');
                     
             </div>
         </section>
- <script src="../js/mode.js"></script>
+        <script src="../js/mode.js"></script>
+        <script src="../js/app.js"></script>
 </body>
 </html>

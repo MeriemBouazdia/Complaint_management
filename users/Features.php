@@ -10,6 +10,7 @@
       font-family: 'Arial', sans-serif;
       background-color: #f9f9f9;
       margin: 0;
+  
     }
 
     .layout {
@@ -31,6 +32,7 @@
       max-width: 800px;
       margin: auto;
       box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      
     }
 
     .importance-section h2 {
@@ -80,6 +82,7 @@
     </div>
   </div>
 </div>
-
+<script src="../js/mode.js"></script>
+<script src="../js/app.js"></script>
 </body>
 </html>

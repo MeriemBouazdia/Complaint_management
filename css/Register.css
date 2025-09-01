@@ -1,78 +1,95 @@
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
 }
 
 body {
-  display: flex;
+  font-family: 'Playfair Display', serif;
+  margin: 0;
+  padding: 0;
+  background-color: #eeeeef;
   height: 100vh;
+  display: flex;
   justify-content: center;
   align-items: center;
-  padding: 10px;
-  background: linear-gradient(135deg, #052659, #fff);
+  color: #07074d;
+
 }
 
 .container {
-  max-width: 700px;
+  background-color: white;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   width: 100%;
-  background: #fff;
-  padding: 25px 30px;
-  border-radius: 10px;
+  max-width: 800px;
 }
 
-.container h2 {
-  font-size: 25px;
-  font-weight: 500;
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #07074d;
+  font-size: 28px;
   position: relative;
 }
 
-.container h2::before {
+h2::after {
   content: '';
   position: absolute;
-  left: 0;
-  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;
+  width: 50px;
   height: 3px;
-  width: 30px;
-  background: linear-gradient(135deg, #052659, #fff);
+  background: #07074d;
 }
 
 form {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-form input, 
-form select {
-  width: calc(50% - 20px); /* Fixed the width conflict by setting it here */
-  height: 45px;
-  margin-bottom: 15px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  flex-direction: column;
 }
 
-form select {
-  width: calc(50% - 20px); /* Ensuring the select has same width as the input */
+form label {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: #dfdff3;
+  color: #07074d;
+  font-size: 14px;
+  outline: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+  background-color: rgba(9, 20, 117, 0.3);
+  box-shadow: 0 0 10px rgba(73, 71, 80, 1);
 }
 
 button {
-  width: 100%;
-  padding: 10px;
-  background-color: #052659;
-  color: #fff;
+  background-color: #07074d;
+  color: #ffffff;
+  padding: 12px;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 16px;
   cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
 }
 
 button:hover {
-  background-color: #040f2c;
+  background-color: #4d4d94;
 }
 
 .register-link {
   text-align: center;
-  margin-top: 15px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #07074d;
 }
